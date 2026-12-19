@@ -72,7 +72,7 @@ constexpr UINT CLIP_HOTKEY_VK   = VK_F10;
 // WARNING: Ctrl+Z overlaps with Undo in almost every Windows app!
 // Change to e.g. (MOD_CONTROL | MOD_SHIFT | MOD_NOREPEAT, 'Z') or (MOD_NOREPEAT, VK_F9)
 // macOS port equivalent: Command + Z
-constexpr UINT MENU_HOTKEY_MODS = MOD_CONTROL | MOD_NOREPEAT;
+constexpr UINT MENU_HOTKEY_MODS = MOD_WIN | MOD_NOREPEAT;
 constexpr UINT MENU_HOTKEY_VK   = 'Z';
 
 // =============================================================================
