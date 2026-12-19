@@ -1,0 +1,37 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build screen_clipper.exe (Release)
+        run: cmake --build build --config Release
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (!(Test-Path "build/Release/screen_clipper.exe")) {
+            throw "Expected build/Release/screen_clipper.exe was not found."
+          }
+          Get-Item "build/Release/screen_clipper.exe" | Select-Object Name, Length
+
+      - name: Upload screen_clipper.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-clipper-windows
+          path: build/Release/screen_clipper.exe
+          if-no-files-found: error
