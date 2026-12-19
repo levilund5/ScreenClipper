@@ -66,7 +66,7 @@ constexpr bool  START_MENU_HIDDEN    = false;   // true = start hidden until Ctr
 // Clip hotkey (Windows RegisterHotKey): default Windows + F10
 // macOS port equivalent: Command + F10
 constexpr UINT CLIP_HOTKEY_MODS = MOD_WIN | MOD_NOREPEAT;
-constexpr UINT CLIP_HOTKEY_VK   = VK_F10;
+constexpr UINT CLIP_HOTKEY_VK   = VK_F9;
 
 // Menu toggle hotkey (Windows RegisterHotKey): default Ctrl + Z
 // WARNING: Ctrl+Z overlaps with Undo in almost every Windows app!
